@@ -1,0 +1,43 @@
+@font-face {
+  font-family: 'LXGW WenKai';
+  src: url('/fonts/LXGWWenKaiScreen.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai GB';
+  src: url('/fonts/LXGWWenKaiGBScreen.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai Mono';
+  src: url('/fonts/LXGWWenKaiMonoScreen.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai Mono GB';
+  src: url('/fonts/LXGWWenKaiMonoGBScreen.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 强制覆盖全局字体，优先使用包含中文字符的 GB 版本 */
+body,
+.font-sans,
+.ui-font-sans {
+  font-family: "LXGW WenKai GB", "LXGW WenKai", system-ui, -apple-system, sans-serif !important;
+}
+
+.font-mono,
+.ui-font-mono {
+  font-family: "LXGW WenKai Mono GB", "LXGW WenKai Mono", monospace !important;
+}
