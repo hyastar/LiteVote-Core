@@ -40,6 +40,7 @@ export const initDb = async (): Promise<void> => {
       description TEXT,
       chart_type TEXT DEFAULT 'pie',
       status TEXT DEFAULT 'active',
+      ip_vote_limit INTEGER DEFAULT 1,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`,
@@ -116,8 +117,8 @@ export const initDb = async (): Promise<void> => {
   
   if (pollCount === 0) {
     const pollResult = await db.execute({
-      sql: 'INSERT INTO polls (title, description, chart_type, status) VALUES (?, ?, ?, ?)',
-      args: ['2025 年度前端框架投票', '选出你最喜欢的前端框架', 'pie', 'active']
+      sql: 'INSERT INTO polls (title, description, chart_type, status, ip_vote_limit) VALUES (?, ?, ?, ?, ?)',
+      args: ['2025 年度前端框架投票', '选出你最喜欢的前端框架', 'pie', 'active', 1]
     })
     
     const pollId = Number(pollResult.lastInsertRowid)

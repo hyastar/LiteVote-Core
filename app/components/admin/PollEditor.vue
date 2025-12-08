@@ -41,6 +41,18 @@
       </div>
     </div>
 
+    <div class="form-group">
+      <label class="form-label">单 IP 限制次数</label>
+      <input
+        v-model.number="form.ip_vote_limit"
+        type="number"
+        class="form-input"
+        placeholder="请输入单 IP 限制次数"
+        min="1"
+      />
+      <p class="form-hint">每个 IP 地址允许投票的最大次数</p>
+    </div>
+
     <div class="form-divider">
       <div class="divider-line"></div>
       <span class="divider-text">投票选项</span>
@@ -123,6 +135,7 @@ const defaultForm = {
   description: '',
   chart_type: 'pie',
   status: 'active',
+  ip_vote_limit: 1,
   options: [
     { label: '', color: '#3b82f6', count: 0 },
     { label: '', color: '#8b5cf6', count: 0 }
@@ -134,6 +147,12 @@ const form = ref(JSON.parse(JSON.stringify(defaultForm)))
 watch(() => props.poll, (newPoll) => {
   if (newPoll) {
     form.value = JSON.parse(JSON.stringify(newPoll))
+    // 确保 ip_vote_limit 存在且为数字
+    if (!form.value.ip_vote_limit || isNaN(Number(form.value.ip_vote_limit))) {
+      form.value.ip_vote_limit = 1
+    } else {
+      form.value.ip_vote_limit = Number(form.value.ip_vote_limit)
+    }
     if (!form.value.options || form.value.options.length < 2) {
       form.value.options = [
         { label: '', color: '#3b82f6' },
@@ -158,12 +177,17 @@ function removeOption(index: number) {
 }
 
 async function save() {
+  console.log('💾 [PollEditor] 开始保存投票')
+  console.log('📦 [PollEditor] form 数据:', JSON.stringify(form.value, null, 2))
+  
   if (!form.value.title) {
+    console.log('❌ [PollEditor] 验证失败：缺少标题')
     alert('请输入投票标题')
     return
   }
   
   if (form.value.options.some((o: any) => !o.label)) {
+    console.log('❌ [PollEditor] 验证失败：选项未填写完整')
     alert('请填写所有选项的内容')
     return
   }
@@ -176,16 +200,38 @@ async function save() {
     
     const method = props.poll?.id ? 'PUT' : 'POST'
 
-    await $fetch(url, {
+    // 确保 ip_vote_limit 是数字类型
+    const body = {
+      ...form.value,
+      ip_vote_limit: Number(form.value.ip_vote_limit) || 1
+    }
+
+    console.log('📤 [PollEditor] 准备发送请求:', {
+      url,
       method,
-      body: form.value
+      body: JSON.stringify(body, null, 2)
     })
 
+    const response = await $fetch(url, {
+      method,
+      body
+    })
+
+    console.log('✅ [PollEditor] 保存成功，响应:', JSON.stringify(response, null, 2))
     emit('save')
   } catch (error: any) {
+    console.error('❌ [PollEditor] 保存失败，完整错误:', {
+      message: error.message,
+      data: error.data,
+      status: error.status,
+      statusCode: error.statusCode,
+      stack: error.stack,
+      error: error
+    })
     alert(error.data?.message || '保存失败')
   } finally {
     saving.value = false
+    console.log('🏁 [PollEditor] 保存流程结束')
   }
 }
 </script>
@@ -254,6 +300,12 @@ async function save() {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-md);
+}
+
+.form-hint {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin: 0.25rem 0 0 0;
 }
 
 /* ============================================

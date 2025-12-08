@@ -9,6 +9,11 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
   modules: ['@nuxt/icon'],
+  
+  // 禁用实验性 appManifest 功能，解决 404 错误
+  experimental: {
+    appManifest: false
+  },
   css: ['~/assets/css/fonts.css', '~/assets/css/main.css'],
   icon: {
     provider: 'server',

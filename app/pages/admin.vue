@@ -65,7 +65,7 @@
                   <div class="table-actions">
                     <button class="btn btn-sm btn-secondary" @click="editPoll(poll)">编辑</button>
                     <button class="btn btn-sm btn-danger" @click="deletePoll(poll.id)">删除</button>
-                    <NuxtLink :to="`/?poll=${poll.id}`" class="btn btn-sm btn-ghost">预览</NuxtLink>
+                    <NuxtLink :to="`/vote/${poll.id}`" class="btn btn-sm btn-ghost">预览</NuxtLink>
                   </div>
                 </td>
               </tr>
@@ -98,6 +98,8 @@
 </template>
 
 <script setup lang="ts">
+import PollEditor from '~/components/admin/PollEditor.vue'
+
 console.log('📄 [ADMIN PAGE] ========== Admin 页面开始加载 ==========')
 
 // 客户端路由保护（SPA 模式需要）
